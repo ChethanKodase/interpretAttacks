@@ -14,19 +14,19 @@ export CUDA_VISIBLE_DEVICES=3
 cd interpretAttacks/
 conda activate share4v
 for ATTACK_SAMPLE in $(seq 1 100); do
-    python ShareGPT4V/sharegptAttackBSA.py --attck_type bsa --desired_norm_l_inf 0.005 --learningRate 0.001 --num_steps 1000 --attackSample $ATTACK_SAMPLE
+    python ShareGPT4V/sharegptTargetedAttackBSA.py --attck_type bsa --desired_norm_l_inf 0.005 --learningRate 0.001 --num_steps 1000 --attackSample $ATTACK_SAMPLE
 done
 for ATTACK_SAMPLE in $(seq 1 100); do
-    python ShareGPT4V/sharegptAttackBSA.py --attck_type bsa --desired_norm_l_inf 0.004 --learningRate 0.001 --num_steps 1000 --attackSample $ATTACK_SAMPLE
+    python ShareGPT4V/sharegptTargetedAttackBSA.py --attck_type bsa --desired_norm_l_inf 0.004 --learningRate 0.001 --num_steps 1000 --attackSample $ATTACK_SAMPLE
 done
 for ATTACK_SAMPLE in $(seq 1 100); do
-    python ShareGPT4V/sharegptAttackBSA.py --attck_type bsa --desired_norm_l_inf 0.003 --learningRate 0.001 --num_steps 1000 --attackSample $ATTACK_SAMPLE
+    python ShareGPT4V/sharegptTargetedAttackBSA.py --attck_type bsa --desired_norm_l_inf 0.003 --learningRate 0.001 --num_steps 1000 --attackSample $ATTACK_SAMPLE
 done
 for ATTACK_SAMPLE in $(seq 1 100); do
-    python ShareGPT4V/sharegptAttackBSA.py --attck_type bsa --desired_norm_l_inf 0.002 --learningRate 0.001 --num_steps 1000 --attackSample $ATTACK_SAMPLE
+    python ShareGPT4V/sharegptTargetedAttackBSA.py --attck_type bsa --desired_norm_l_inf 0.002 --learningRate 0.001 --num_steps 1000 --attackSample $ATTACK_SAMPLE
 done
 for ATTACK_SAMPLE in $(seq 1 100); do
-    python ShareGPT4V/sharegptAttackBSA.py --attck_type bsa --desired_norm_l_inf 0.001 --learningRate 0.001 --num_steps 1000 --attackSample $ATTACK_SAMPLE
+    python ShareGPT4V/sharegptTargetedAttackBSA.py --attck_type bsa --desired_norm_l_inf 0.001 --learningRate 0.001 --num_steps 1000 --attackSample $ATTACK_SAMPLE
 done
 
 
@@ -679,6 +679,11 @@ def main():
     )
     print(target_text)
 
+    targetOutTxt = f"{OUTPUT_ROOT}/outputsStorage/advOutputsTargeted/{attackSample}/targetOutput.txt"
+    with open(targetOutTxt, "w") as f:
+        f.write(target_text + "\n\n")
+
+
     print("\nRunning targeted BSA attack...")
     x_adv01, best_pert = adam_attack_original_space(
         model=model,
@@ -718,7 +723,7 @@ def main():
     )
     print(adv_text)
 
-    cleanOutTxt = f"{OUTPUT_ROOT}/outputsStorage/advOutputs/{attackSample}/cleanOutput.txt"
+    cleanOutTxt = f"{OUTPUT_ROOT}/outputsStorage/advOutputsTargeted/{attackSample}/cleanOutput.txt"
     with open(cleanOutTxt, "w") as f:
         f.write(clean_text + "\n\n")
 

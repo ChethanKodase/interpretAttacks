@@ -6,7 +6,7 @@ Uses the same targeted output directories as QwenTargeted_BSA.py:
   qwen/outputsStorageImagenet/convergenceTargeted/<k>/
 
 Example:
-export CUDA_VISIBLE_DEVICES=1
+export CUDA_VISIBLE_DEVICES=3
 conda deactivate
 cd interpretAttacks/
 conda activate vlmAttack
